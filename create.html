@@ -168,7 +168,7 @@ const $=id=>document.getElementById(id);
 function collect(){
   return {v:1,n1:$("n1").value.trim(),n2:$("n2").value.trim(),fam:$("fam").value.trim(),bl:$("bl").checked?1:0,
     dt:$("dt").value,tm:$("tm").value,
-    ev:[...evs.children].map(d=>({t:d.querySelector(".t").value,n:d.querySelector(".n").value.trim(),d:d.querySelector(".d").value,tm:d.querySelector(".tm").value,p:d.querySelector(".p").value.trim(),dc:d.querySelector(".dc").value.trim()})).filter(e=>e.n),
+    ev:[...evs.children].map(d=>({t:d.querySelector(".t").value,n:d.querySelector(".n").value.trim(),d:d.querySelector(".d").value,tm:d.querySelector(".tm").value,p:d.querySelector(".p").value.trim(),dc:d.querySelector(".dc").value.trim()})).filter(e=>e.n&&(e.d||e.tm||e.p)),
     vn:$("vn").value.trim(),va:$("va").value.trim(),
     st:[...sts.children].map(d=>({y:d.querySelector(".y").value.trim(),h:d.querySelector(".h").value.trim(),x:d.querySelector(".x").value.trim()})).filter(s=>s.h||s.x),
     wa:$("wa").value.replace(/\D/g,""),tag:$("tag").value.trim()};
