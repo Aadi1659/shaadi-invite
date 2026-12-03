@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make your wedding invite · free</title>
+<meta name="theme-color" content="#4a0d1a">
+<meta property="og:title" content="Make your own wedding invite, free 💌">
+<meta property="og:description" content="Fill in your details and get a beautiful invite link to share on WhatsApp.">
+<meta property="og:image" content="https://aadi1659.github.io/shaadi-invite/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--maroon:#4a0d1a;--wine:#6e1426;--red:#9b1b2e;--gold:#d6a84e;--cream:#fbf4e6;--paper:#f6ead2;--ink:#3a1a12}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:#2a0710;font-family:'Inter',sans-serif;color:var(--ink)}
+  .app{max-width:520px;margin:0 auto;background:var(--cream);min-height:100vh}
+  header{background:linear-gradient(160deg,#7a1528,#3d0a15);color:#f8e6bd;text-align:center;padding:42px 24px 34px}
+  header .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#f0c46c;font-weight:600}
+  header h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:48px;color:#fff1cf;line-height:1.05;margin-top:8px}
+  header p{font-family:'Cormorant Garamond',serif;font-size:19px;margin-top:10px;opacity:.9;line-height:1.4}
+  header a{display:inline-block;margin-top:14px;color:#f3d58a;font-size:13px}
+  form{padding:8px 18px 40px}
+  fieldset{border:0;background:#fffaf0;border:1px solid rgba(214,168,78,.4);border-radius:18px;padding:18px 16px 8px;margin-top:18px;box-shadow:0 6px 18px rgba(90,40,20,.07)}
+  legend{float:left;width:100%;font-family:'Great Vibes',cursive;font-size:32px;color:var(--wine);margin-bottom:6px}
+  .hint{clear:both;font-size:12.5px;color:#8a6a58;margin:-2px 0 10px;line-height:1.45}
+  label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:#7a4b36;margin:10px 0 5px;clear:both}
+  input,select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid rgba(214,168,78,.55);background:#fff;font:16px 'Inter',sans-serif;color:var(--ink);outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--wine)}
+  textarea{min-height:64px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;clear:both}
+  fieldset>*{clear:both}
+  .check{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:14px;color:#5a3427;font-weight:500}
+  .check input{width:20px;height:20px;accent-color:var(--wine)}
+  .ev{border-top:1px dashed rgba(122,75,54,.3);padding-top:12px;margin-top:12px;position:relative}
+  .ev:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .ev .rm{position:absolute;right:0;top:12px;border:0;background:none;color:#a0522d;font-size:13px;font-weight:600;cursor:pointer}
+  .ev:first-of-type .rm{top:0}
+  .add{margin:14px 0 10px;width:100%;padding:12px;border-radius:12px;border:1.5px dashed var(--gold);background:transparent;color:var(--wine);font:600 14px 'Inter',sans-serif;cursor:pointer}
+  details summary{cursor:pointer;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary legend{float:none}
+  details summary .opt{font:500 12px 'Inter',sans-serif;color:#9a6a50;margin-left:6px}
+  .go{display:block;width:100%;margin-top:26px;padding:17px;border:0;border-radius:40px;cursor:pointer;
+      background:linear-gradient(135deg,var(--wine),var(--red));color:#fff3d9;font:700 16px 'Inter',sans-serif;box-shadow:0 10px 24px rgba(110,20,38,.35)}
+  .err{color:#b3261e;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+  .privacy{text-align:center;font-size:12px;color:#8a6a58;margin-top:12px;line-height:1.5}
+  .result{display:none;margin:22px 18px 0;padding:22px 18px;border-radius:20px;background:linear-gradient(160deg,#6e1426,#3d0a15);color:#f8e6bd;text-align:center}
+  .result.show{display:block}
+  .result h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;color:#fff1cf}
+  .result .link{margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(243,213,138,.4);border-radius:12px;padding:12px;font-size:12px;word-break:break-all;color:#f3d58a;max-height:70px;overflow:hidden}
+  .result .btns{display:grid;gap:10px;margin-top:14px}
+  .result a,.result button{display:block;padding:14px;border-radius:30px;border:0;font:600 15px 'Inter',sans-serif;text-decoration:none;cursor:pointer}
+  .b-wa{background:#25d366;color:#fff}.b-open{background:#f3d58a;color:#3a1405}.b-copy{background:rgba(255,255,255,.12);color:#fff1cf}
+  footer{text-align:center;padding:30px 20px 50px;font-size:12px;color:#8a6a58}
+  footer a{color:var(--wine)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="k">Free · no sign-up</div>
+    <h1>Make your wedding invite</h1>
+    <p>Fill in your details and get your own invite link, ready to send on WhatsApp.</p>
+    <a href="./" target="_blank" rel="noopener">See a sample invite →</a>
+  </header>
+
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend>The couple</legend>
+      <div class="row">
+        <div><label for="n1">First name</label><input id="n1" placeholder="Aarav" maxlength="30" required></div>
+        <div><label for="n2">Second name</label><input id="n2" placeholder="Ishita" maxlength="30" required></div>
+      </div>
+      <label for="fam">Families (optional)</label>
+      <input id="fam" placeholder="The Sharma & Mehta families" maxlength="70">
+      <label class="check"><input type="checkbox" id="bl" checked> Add ॥ श्री गणेशाय नमः ॥ at the top</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Wedding date</legend>
+      <p class="hint">Used for the countdown and the "Save the date" button.</p>
+      <div class="row">
+        <div><label for="dt">Date</label><input type="date" id="dt" required></div>
+        <div><label for="tm">Time</label><input type="time" id="tm" value="19:00"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Functions</legend>
+      <p class="hint">Remove the ones you're not having. Leave a field empty to hide it.</p>
+      <div id="evs"></div>
+      <button type="button" class="add" id="addEv">+ Add a function</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Venue</legend>
+      <label for="vn">Venue name</label><input id="vn" placeholder="Raj Bagh Palace Gardens" maxlength="70">
+      <label for="va">Address (for Google Maps)</label><input id="va" placeholder="Lake Pichola Road, Udaipur, Rajasthan" maxlength="120">
+    </fieldset>
+
+    <fieldset>
+      <details id="storyBox">
+        <summary><legend>Our story <span class="opt">optional</span></legend></summary>
+        <p class="hint">Up to 3 moments. Guests swipe through them.</p>
+        <div id="sts"></div>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>Blessings</legend>
+      <label for="wa">WhatsApp number for wishes (optional)</label>
+      <input id="wa" inputmode="tel" placeholder="91 98xxxxxxxx" maxlength="16">
+      <p class="hint" style="margin-top:6px">Guests' wishes open in WhatsApp to this number. Leave empty and guests pick who to send to.</p>
+      <label for="tag">Wedding hashtag (optional)</label><input id="tag" placeholder="#AaravWedsIshita" maxlength="40">
+    </fieldset>
+
+    <button class="go" type="submit">Create my invite 💌</button>
+    <div class="err" id="err"></div>
+    <p class="privacy">Your details are saved only inside your own link.<br>Nothing is stored on any server.</p>
+  </form>
+
+  <div class="result" id="result">
+    <h2>Your invite is ready</h2>
+    <div class="link" id="link"></div>
+    <div class="btns">
+      <a class="b-wa" id="share" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <a class="b-open" id="open" target="_blank" rel="noopener">Open my invite</a>
+      <button class="b-copy" id="copy" type="button">Copy link</button>
+    </div>
+  </div>
+
+  <footer>made by <a href="https://instagram.com/aaditya.knows" target="_blank" rel="noopener">@aaditya.knows</a></footer>
+</div>
+
+<script src="codec.js"></script>
+<script>
+const TYPES=[["haldi","Haldi"],["mehndi","Mehndi"],["sangeet","Sangeet"],["engagement","Engagement"],["cocktail","Cocktail"],["wedding","Wedding"],["reception","Reception"],["other","Other"]];
+const evs=document.getElementById("evs"), sts=document.getElementById("sts");
+const opts=sel=>TYPES.map(([v,n])=>`<option value="${v}"${v===sel?" selected":""}>${n}</option>`).join("");
+const DRESS={haldi:"Shades of yellow",mehndi:"Green & pastels",sangeet:"Sequins & sparkle",engagement:"Pinks & pastels",cocktail:"Black & gold",wedding:"Red, gold & regal",reception:"Indo-western",other:""};
+
+function addEvent(e={}){
+  const d=document.createElement("div"); d.className="ev";
+  d.innerHTML=`<button type="button" class="rm">Remove</button>
+    <div class="row"><div><label>Function</label><select class="t">${opts(e.t||"other")}</select></div>
+    <div><label>Name shown</label><input class="n" maxlength="30" value=""></div></div>
+    <div class="row"><div><label>Date</label><input type="date" class="d"></div><div><label>Time</label><input type="time" class="tm"></div></div>
+    <label>Place</label><input class="p" maxlength="70" placeholder="e.g. The Courtyard">
+    <label>Dress code</label><input class="dc" maxlength="40">`;
+  const t=d.querySelector(".t"), n=d.querySelector(".n"), dc=d.querySelector(".dc");
+  n.value=e.n||TYPES.find(x=>x[0]===(e.t||"other"))[1]; dc.value=e.dc!=null?e.dc:DRESS[e.t||"other"];
+  d.querySelector(".d").value=e.d||""; d.querySelector(".tm").value=e.tm||""; d.querySelector(".p").value=e.p||"";
+  t.onchange=()=>{ const nm=TYPES.find(x=>x[0]===t.value)[1]; if(!n.value||TYPES.some(x=>x[1]===n.value)) n.value=nm; if(!dc.value||Object.values(DRESS).includes(dc.value)) dc.value=DRESS[t.value]; save(); };
+  d.querySelector(".rm").onclick=()=>{ d.remove(); save(); };
+  evs.appendChild(d);
+}
+function addStory(s={},k){
+  const d=document.createElement("div"); d.className="ev";
+  d.innerHTML=`<div class="row"><div><label>Year</label><input class="y" maxlength="6" placeholder="${["2019","2024","2027"][k]}"></div>
+    <div><label>Title</label><input class="h" maxlength="30" placeholder="${["First meeting","The question","Forever"][k]}"></div></div>
+    <label>A line about it</label><textarea class="x" maxlength="120" placeholder="${["The college canteen. One cutting chai and a very long conversation.","Marine Drive, the rain, and a ring.","Seven pheras, and all your blessings."][k]}"></textarea>`;
+  d.querySelector(".y").value=s.y||""; d.querySelector(".h").value=s.h||""; d.querySelector(".x").value=s.x||"";
+  sts.appendChild(d);
+}
+const $=id=>document.getElementById(id);
+function collect(){
+  return {v:1,n1:$("n1").value.trim(),n2:$("n2").value.trim(),fam:$("fam").value.trim(),bl:$("bl").checked?1:0,
+    dt:$("dt").value,tm:$("tm").value,
+    ev:[...evs.children].map(d=>({t:d.querySelector(".t").value,n:d.querySelector(".n").value.trim(),d:d.querySelector(".d").value,tm:d.querySelector(".tm").value,p:d.querySelector(".p").value.trim(),dc:d.querySelector(".dc").value.trim()})).filter(e=>e.n),
+    vn:$("vn").value.trim(),va:$("va").value.trim(),
+    st:[...sts.children].map(d=>({y:d.querySelector(".y").value.trim(),h:d.querySelector(".h").value.trim(),x:d.querySelector(".x").value.trim()})).filter(s=>s.h||s.x),
+    wa:$("wa").value.replace(/\D/g,""),tag:$("tag").value.trim()};
+}
+/* draft stays on this phone only */
+function save(){ try{ localStorage.setItem("inviteDraft",JSON.stringify(collect())); }catch(e){} }
+function restore(){
+  let D=null; try{ D=JSON.parse(localStorage.getItem("inviteDraft")||"null"); }catch(e){}
+  if(D){ ["n1","n2","fam","dt","tm","vn","va","wa","tag"].forEach(k=>{ if(D[k]!=null) $(k).value=D[k]; }); $("bl").checked=!!D.bl; }
+  const E=(D&&D.ev&&D.ev.length)?D.ev:[{t:"haldi"},{t:"mehndi"},{t:"sangeet"},{t:"wedding"}];
+  E.forEach(addEvent);
+  for(let k=0;k<3;k++) addStory((D&&D.st&&D.st[k])||{},k);
+  if(D&&D.st&&D.st.length) $("storyBox").open=true;
+}
+restore();
+$("addEv").onclick=()=>{ addEvent({t:"other"}); save(); };
+document.getElementById("f").addEventListener("input",save);
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault(); const W=collect(); $("err").textContent="";
+  if(!W.n1||!W.n2){ $("err").textContent="Please add both names."; return; }
+  if(!W.dt){ $("err").textContent="Please pick the wedding date."; return; }
+  const code=await InviteCodec.encode(W);
+  const url=new URL("./",location.href).href.replace(/create\.html$/,"")+"#i="+code;
+  $("link").textContent=url; $("open").href=url;
+  $("share").href="https://wa.me/?text="+encodeURIComponent("You're invited to "+W.n1+" & "+W.n2+"'s wedding 💌\nTap to open: "+url);
+  $("result").classList.add("show"); $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  $("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(url); $("copy").textContent="Copied ✓"; }catch(_){ $("copy").textContent="Select the link above to copy"; } setTimeout(()=>$("copy").textContent="Copy link",2000); };
+});
+</script>
+</body>
+</html>

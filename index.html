@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aarav & Ishita · Shubh Vivah</title>
+<title>Wedding Invitation</title>
 <meta name="theme-color" content="#4a0d1a">
+<meta property="og:title" content="You're invited 💌">
+<meta property="og:description" content="Tap to open our wedding invitation">
+<meta property="og:image" content="https://aadi1659.github.io/shaadi-invite/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -160,49 +165,37 @@
   footer .hash{margin-top:16px;font-family:'Inter',sans-serif;font-size:13px;color:var(--gold2)}
 
   .corner{position:absolute;width:90px;opacity:.55;pointer-events:none}
+
+  .seal .sub2{margin-top:12px;font-family:'Cormorant Garamond',serif;font-style:italic;color:#f1d79b;font-size:20px;opacity:.9}
+  footer .make{display:inline-block;margin-top:28px;padding:12px 18px;border-radius:30px;border:1px solid rgba(243,213,138,.6);color:#fff1cf;
+     font-family:'Inter',sans-serif;font-size:13px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.06)}
+  footer .credit{display:block;margin-top:12px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;color:rgba(243,213,138,.75);text-decoration:none}
 </style>
+
 </head>
 <body class="locked">
-
-<!-- falling petals layer -->
 <div class="petals" id="petals"></div>
 <div class="toast" id="toast"></div>
 
-<!-- COVER -->
 <div class="cover" id="cover">
-  <div class="stage" id="stage">
+  <div class="stage">
     <svg class="garland" viewBox="0 0 480 120" preserveAspectRatio="none" id="garland"></svg>
     <div class="door l"><svg class="pattern" viewBox="0 0 200 200"><use href="#mandala"/></svg></div>
     <div class="door r"><svg class="pattern" viewBox="0 0 200 200"><use href="#mandala"/></svg></div>
     <div class="seal">
-      <div class="ring"><div class="mono">A&thinsp;I</div></div>
-      <div class="sub">शुभ विवाह</div>
+      <div class="ring"><div class="mono" id="mono"></div></div>
+      <div class="sub2">You're invited</div>
       <div class="tap">Tap to open</div>
     </div>
   </div>
 </div>
 
-<!-- shared SVG symbols -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="mandala" viewBox="0 0 200 200">
       <g fill="none" stroke="#f3d58a" stroke-width="1.2">
         <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="18"/>
-        <g id="petalRing">
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(30 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(60 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(90 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(120 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(150 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(180 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(210 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(240 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(270 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(300 100 100)"/>
-          <path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(330 100 100)"/>
-        </g>
-        <use href="#petalRing" transform="rotate(15 100 100) scale(.55) translate(82 82)"/>
+        <g id="petalRing"></g>
       </g>
     </symbol>
     <symbol id="ornament" viewBox="0 0 180 24">
@@ -216,19 +209,17 @@
 </svg>
 
 <div class="app">
-
-  <!-- HERO -->
   <section class="hero">
     <svg class="garland" viewBox="0 0 480 120" preserveAspectRatio="none" id="garland2" style="position:absolute;top:0;left:0;width:100%;height:110px"></svg>
     <div class="reveal">
-      <div class="ganesh">॥ श्री गणेशाय नमः ॥</div>
-      <div class="shubh">शुभ विवाह</div>
+      <div class="ganesh" id="blessing">॥ श्री गणेशाय नमः ॥</div>
+      <div class="eyebrow" style="margin-top:14px">The wedding of</div>
       <svg class="divider" viewBox="0 0 180 24"><use href="#ornament"/></svg>
     </div>
-    <div class="names reveal">Aarav<span class="amp">&amp;</span>Ishita</div>
-    <p class="invite reveal">Sharma aur Mehta parivaar, aapko sapariwar is khushi mein shaamil hone ke liye aamantrit karte hain</p>
+    <div class="names reveal"><span id="n1"></span><span class="amp">&amp;</span><span id="n2"></span></div>
+    <p class="invite reveal" id="inviteLine"></p>
     <div class="reveal">
-      <div class="datebox"><div class="d">24</div><div class="m">Sunday<br>January<br>2027</div></div>
+      <div class="datebox"><div class="d" id="dD"></div><div class="m" id="dM"></div></div>
     </div>
     <div class="reveal">
       <a class="btn gold" id="saveDate" href="#">
@@ -238,108 +229,43 @@
     </div>
   </section>
 
-  <!-- COUNTDOWN -->
   <section class="count">
     <div class="reveal">
-      <div class="eyebrow">Ulti ginti shuru</div>
-      <h2>Bas itne din aur</h2>
-      <div class="cd" id="cd">
-        <div><b id="cdD">0</b><span>Din</span></div>
-        <div><b id="cdH">0</b><span>Ghante</span></div>
-        <div><b id="cdM">0</b><span>Minute</span></div>
-        <div><b id="cdS">0</b><span>Second</span></div>
+      <div class="eyebrow">The countdown is on</div>
+      <h2>Only this long to go</h2>
+      <div class="cd">
+        <div><b id="cdD">0</b><span>Days</span></div>
+        <div><b id="cdH">0</b><span>Hours</span></div>
+        <div><b id="cdM">0</b><span>Minutes</span></div>
+        <div><b id="cdS">0</b><span>Seconds</span></div>
       </div>
     </div>
   </section>
 
-  <!-- EVENTS -->
-  <section class="events">
+  <section class="events" id="eventsSec">
     <div class="reveal">
-      <div class="eyebrow">Shaadi ke function</div>
-      <h2>Kab, kahan, kya pehnein</h2>
+      <div class="eyebrow">The celebrations</div>
+      <h2>When, where &amp; what to wear</h2>
     </div>
-
-    <div class="ev reveal" style="--c:#f2b705">
-      <div class="top">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><circle cx="16" cy="16" r="6"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l3.5 3.5M22.5 22.5L26 26M6 26l3.5-3.5M22.5 9.5L26 6"/></svg></div>
-        <div><h3>Haldi</h3><div class="when">Friday, 22 Jan · 10:00 AM</div></div>
-      </div>
-      <div class="where">Poolside Lawn, Raj Bagh</div>
-      <div class="dress"><div><div class="lbl">Dress code</div><div class="val">Peela, bilkul peela</div></div>
-        <div class="sw"><i style="background:#f7c600"></i><i style="background:#ffe08a"></i><i style="background:#fff3c4"></i></div></div>
-    </div>
-
-    <div class="ev reveal" style="--c:#3f8a3a">
-      <div class="top">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 27 L19 7 L25 13 Z" fill="rgba(255,255,255,.25)"/><path d="M19 7l2-3 3 3-2 2"/><path d="M6 14c2-3 6-3 6 0s-4 3-4 0"/><circle cx="7" cy="21" r="1.3" fill="#fff"/><circle cx="12" cy="24" r="1" fill="#fff"/></svg></div>
-        <div><h3>Mehndi</h3><div class="when">Friday, 22 Jan · 4:00 PM</div></div>
-      </div>
-      <div class="where">The Courtyard, Raj Bagh</div>
-      <div class="dress"><div><div class="lbl">Dress code</div><div class="val">Hara aur pastel</div></div>
-        <div class="sw"><i style="background:#3f8a3a"></i><i style="background:#a8d5a2"></i><i style="background:#f6c8d6"></i></div></div>
-    </div>
-
-    <div class="ev reveal" style="--c:#6b3fa0">
-      <div class="top">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><path d="M12 24V6l14-3v18"/><circle cx="8.5" cy="24" r="3.5"/><circle cx="22.5" cy="21" r="3.5"/></svg></div>
-        <div><h3>Sangeet</h3><div class="when">Saturday, 23 Jan · 8:00 PM</div></div>
-      </div>
-      <div class="where">Darbar Hall, Raj Bagh</div>
-      <div class="dress"><div><div class="lbl">Dress code</div><div class="val">Sequins aur sparkle</div></div>
-        <div class="sw"><i style="background:#1d1b4b"></i><i style="background:#8a63c9"></i><i style="background:#d9c47a"></i></div></div>
-    </div>
-
-    <div class="ev reveal" style="--c:#9b1b2e">
-      <div class="top">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><path d="M16 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/><path d="M6 26h20M9 26c0-3 3-5 7-5s7 2 7 5"/></svg></div>
-        <div><h3>Shubh Vivah</h3><div class="when">Sunday, 24 Jan · 7:30 PM<br>Pheras 11:15 PM</div></div>
-      </div>
-      <div class="where">Lakeside Mandap, Raj Bagh</div>
-      <div class="dress"><div><div class="lbl">Dress code</div><div class="val">Lal, sona, shaahi</div></div>
-        <div class="sw"><i style="background:#9b1b2e"></i><i style="background:#d6a84e"></i><i style="background:#f7e7c6"></i></div></div>
-    </div>
+    <div id="events"></div>
   </section>
 
-  <!-- STORY -->
-  <section class="story">
+  <section class="story" id="storySec">
     <div class="reveal" style="padding:0 26px">
-      <div class="eyebrow">Hamari kahani</div>
-      <h2>Canteen se mandap</h2>
+      <div class="eyebrow">Our story</div>
+      <h2 id="storyTitle">How it all began</h2>
     </div>
-    <div class="rail reveal" id="rail">
-      <div class="card">
-        <div class="art" style="background:linear-gradient(150deg,#f6b36b,#e2704f)">
-          <span class="yr">2019</span>
-          <svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 50h30l-4 44H26z" fill="rgba(255,255,255,.2)"/><path d="M24 64h26" opacity=".7"/><path d="M68 50h30l-4 44H72z" fill="rgba(255,255,255,.2)"/><path d="M70 64h26" opacity=".7"/><path d="M32 40c-4-6 4-8 0-14M42 40c-4-6 4-8 0-14M78 40c-4-6 4-8 0-14M88 40c-4-6 4-8 0-14"/></svg>
-        </div>
-        <div class="txt"><b>Pehli mulaqat</b><p>College canteen. Ek cutting chai, aur ek bahut lambi baat.</p></div>
-      </div>
-      <div class="card">
-        <div class="art" style="background:linear-gradient(150deg,#6d8fd6,#3e4f9e)">
-          <span class="yr">2025</span>
-          <svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><circle cx="60" cy="72" r="24"/><path d="M48 40l12-14 12 14-12 10z" fill="rgba(255,255,255,.35)"/><path d="M20 100c20-8 60-8 80 0"/></svg>
-        </div>
-        <div class="txt"><b>Woh sawaal</b><p>Marine Drive, baarish, aur ek ring. Jawab tha "haan".</p></div>
-      </div>
-      <div class="card">
-        <div class="art" style="background:linear-gradient(150deg,#b3264a,#6e1426)">
-          <span class="yr">2027</span>
-          <svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M44 86S18 68 18 48a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 20-26 38-26 38z"/><path d="M80 96S58 81 58 64a12 12 0 0 1 22-6 12 12 0 0 1 22 6c0 17-22 32-22 32z" fill="rgba(255,255,255,.25)"/></svg>
-        </div>
-        <div class="txt"><b>Hamesha ke liye</b><p>Ab saat phere, aur aap sab ka aashirwaad.</p></div>
-      </div>
-    </div>
-    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
-    <div class="swipe-hint">swipe karo →</div>
+    <div class="rail reveal" id="rail"></div>
+    <div class="dots" id="dots"></div>
+    <div class="swipe-hint">swipe →</div>
   </section>
 
-  <!-- VENUE -->
-  <section class="venue">
+  <section class="venue" id="venueSec">
     <div class="reveal">
-      <div class="eyebrow">Venue</div>
-      <h2>Yahan milte hain</h2>
+      <div class="eyebrow">The venue</div>
+      <h2>See you here</h2>
     </div>
-    <a class="map reveal" id="mapBox" href="#" style="display:block">
+    <a class="map reveal" id="mapBox" href="#" target="_blank" rel="noopener" style="display:block">
       <div class="lake"></div>
       <div class="road" style="left:-10%;right:-10%;top:58%;height:14px;transform:rotate(-8deg)"></div>
       <div class="road" style="left:38%;top:-10%;bottom:-10%;width:12px;transform:rotate(14deg)"></div>
@@ -347,163 +273,161 @@
       <svg class="pin" width="46" height="58" viewBox="0 0 46 58"><path d="M23 56S4 34 4 21a19 19 0 0 1 38 0c0 13-19 35-19 35z" fill="#9b1b2e"/><circle cx="23" cy="21" r="8" fill="#fff3d9"/></svg>
     </a>
     <div class="reveal">
-      <div class="vn">Raj Bagh Palace Gardens</div>
-      <div class="va">Lake Pichola Road, Udaipur, Rajasthan</div>
+      <div class="vn" id="vn"></div>
+      <div class="va" id="va"></div>
       <a class="btn" id="mapsBtn" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-7.5-7-13a7 7 0 0 1 14 0c0 5.5-7 13-7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        Google Maps mein kholo
+        Open in Google Maps
       </a>
     </div>
   </section>
 
-  <!-- WISHES -->
   <section class="wishes">
     <div class="reveal">
-      <div class="eyebrow">Aashirwaad bhejein</div>
-      <h2>Dulha dulhan ke liye</h2>
-      <textarea id="wish" placeholder="Apna message likhiye…"></textarea>
+      <div class="eyebrow">Send your blessings</div>
+      <h2>For the couple</h2>
+      <textarea id="wish" placeholder="Write your message…"></textarea>
       <div class="chips">
-        <button data-w="Dher saari badhaiyan! Jodi salamat rahe ❤️">Badhaiyan ❤️</button>
-        <button data-w="Sangeet pe dance floor humara hai 💃">Sangeet pe milte hain 💃</button>
-        <button data-w="Hum zaroor aayenge, khaana ready rakhna 😄">Hum aa rahe hain 😄</button>
+        <button data-w="Congratulations to you both! Wishing you a lifetime of love ❤️">Congratulations ❤️</button>
+        <button data-w="See you on the dance floor at the sangeet 💃">See you on the dance floor 💃</button>
+        <button data-w="We'll be there! Can't wait to celebrate with you 😄">We'll be there 😄</button>
       </div>
       <a class="btn green" id="waBtn" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.4-.9-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.9-.2 1.5z"/></svg>
-        WhatsApp pe bhejo
+        Send on WhatsApp
       </a>
     </div>
   </section>
 
   <footer>
-    <div class="with">Pyaar aur aashirwaad ke saath</div>
-    <div class="fam">Sharma &amp; Mehta parivaar</div>
-    <div class="hash">#AaravKiIshita</div>
+    <div class="with">With love and blessings</div>
+    <div class="fam" id="fam"></div>
+    <div class="hash" id="hash"></div>
+    <a class="make" href="create.html">💌 Make your own wedding invite, free</a>
+    <a class="credit" href="https://instagram.com/aaditya.knows" target="_blank" rel="noopener">made by @aaditya.knows</a>
   </footer>
 </div>
 
+<script src="codec.js"></script>
 <script>
-/* ---------- EDIT THESE ---------- */
-const WEDDING = {
-  title: "Aarav & Ishita · Shubh Vivah",
-  start: "2027-01-24T19:30:00+05:30",
-  end:   "2027-01-25T01:00:00+05:30",
-  place: "Raj Bagh Palace Gardens, Lake Pichola Road, Udaipur",
-  mapsQuery: "Lake Pichola, Udaipur",
-  whatsapp: "" // couple's number with country code, e.g. 919812345678 (empty = pick a contact)
+const DEMO={v:1,n1:"Aarav",n2:"Ishita",fam:"The Sharma & Mehta families",bl:1,dt:"2027-01-24",tm:"19:30",
+ ev:[{t:"haldi",n:"Haldi",d:"2027-01-22",tm:"10:00",p:"Poolside Lawn, Raj Bagh",dc:"Shades of yellow"},
+     {t:"mehndi",n:"Mehndi",d:"2027-01-22",tm:"16:00",p:"The Courtyard, Raj Bagh",dc:"Green & pastels"},
+     {t:"sangeet",n:"Sangeet",d:"2027-01-23",tm:"20:00",p:"Darbar Hall, Raj Bagh",dc:"Sequins & sparkle"},
+     {t:"wedding",n:"Wedding",d:"2027-01-24",tm:"19:30",p:"Lakeside Mandap, Raj Bagh",dc:"Red, gold & regal"}],
+ vn:"Raj Bagh Palace Gardens",va:"Lake Pichola Road, Udaipur, Rajasthan",
+ st:[{y:"2019",h:"First meeting",x:"The college canteen. One cutting chai and a very long conversation."},
+     {y:"2025",h:"The question",x:"Marine Drive, the rain, and a ring. The answer was yes."},
+     {y:"2027",h:"Forever",x:"Seven pheras, and all your blessings."}],
+ wa:"",tag:"#AaravWedsIshita"};
+
+const TYPES={
+ haldi:{c:"#f2b705",sw:["#f7c600","#ffe08a","#fff3c4"],i:'<circle cx="16" cy="16" r="6"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l3.5 3.5M22.5 22.5L26 26M6 26l3.5-3.5M22.5 9.5L26 6"/>'},
+ mehndi:{c:"#3f8a3a",sw:["#3f8a3a","#a8d5a2","#f6c8d6"],i:'<path d="M9 27 L19 7 L25 13 Z" fill="rgba(255,255,255,.25)"/><path d="M19 7l2-3 3 3-2 2"/><path d="M6 14c2-3 6-3 6 0s-4 3-4 0"/><circle cx="7" cy="21" r="1.3" fill="#fff"/><circle cx="12" cy="24" r="1" fill="#fff"/>'},
+ sangeet:{c:"#6b3fa0",sw:["#1d1b4b","#8a63c9","#d9c47a"],i:'<path d="M12 24V6l14-3v18"/><circle cx="8.5" cy="24" r="3.5"/><circle cx="22.5" cy="21" r="3.5"/>'},
+ wedding:{c:"#9b1b2e",sw:["#9b1b2e","#d6a84e","#f7e7c6"],i:'<path d="M16 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/><path d="M6 26h20M9 26c0-3 3-5 7-5s7 2 7 5"/>'},
+ reception:{c:"#1f5f7a",sw:["#14324a","#c9a24e","#f3efe6"],i:'<path d="M10 4h8l-1 9a3 3 0 0 1-6 0z"/><path d="M14 16v10M10 28h8"/><path d="M20 6h6l-1 7a2 2 0 0 1-4 0z" opacity=".7"/>'},
+ engagement:{c:"#c2185b",sw:["#c2185b","#f8bbd0","#fff7f9"],i:'<circle cx="16" cy="20" r="8"/><path d="M12 8l4-5 4 5-4 4z" fill="rgba(255,255,255,.3)"/>'},
+ cocktail:{c:"#37474f",sw:["#111111","#b8860b","#e0e0e0"],i:'<path d="M6 6h20L16 18z"/><path d="M16 18v9M11 28h10"/><circle cx="22" cy="9" r="1.5" fill="#fff"/>'},
+ other:{c:"#b8860b",sw:["#b8860b","#f3d58a","#fff3d9"],i:'<path d="M16 3l3.5 8.5L28 13l-6.5 5.5L23.5 28 16 23l-7.5 5 2-9.5L4 13l8.5-1.5z"/>'}
 };
+const ART=[
+ ["linear-gradient(150deg,#f6b36b,#e2704f)",'<path d="M22 50h30l-4 44H26z" fill="rgba(255,255,255,.2)"/><path d="M68 50h30l-4 44H72z" fill="rgba(255,255,255,.2)"/><path d="M32 40c-4-6 4-8 0-14M42 40c-4-6 4-8 0-14M78 40c-4-6 4-8 0-14M88 40c-4-6 4-8 0-14"/>'],
+ ["linear-gradient(150deg,#6d8fd6,#3e4f9e)",'<circle cx="60" cy="72" r="24"/><path d="M48 40l12-14 12 14-12 10z" fill="rgba(255,255,255,.35)"/><path d="M20 100c20-8 60-8 80 0"/>'],
+ ["linear-gradient(150deg,#b3264a,#6e1426)",'<path d="M44 86S18 68 18 48a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 20-26 38-26 38z"/><path d="M80 96S58 81 58 64a12 12 0 0 1 22-6 12 12 0 0 1 22 6c0 17-22 32-22 32z" fill="rgba(255,255,255,.25)"/>'],
+ ["linear-gradient(150deg,#3f8a3a,#1f4f2a)",'<path d="M60 20l8 24h24l-20 14 8 24-20-15-20 15 8-24-20-14h24z" fill="rgba(255,255,255,.2)"/>']
+];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function parseD(d,t){ if(!/^\d{4}-\d{2}-\d{2}$/.test(d||"")) return null; const tt=/^\d{2}:\d{2}$/.test(t||"")?t:"12:00"; return new Date(d+"T"+tt+":00+05:30"); }
+function fmtTime(t){ if(!/^\d{2}:\d{2}$/.test(t||"")) return ""; let [h,m]=t.split(":").map(Number); const ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+String(m).padStart(2,"0")+" "+ap; }
+function fmtEv(d,t){ const x=parseD(d,t); if(!x) return esc(t?fmtTime(t):""); const ist=new Date(x.getTime()+5.5*36e5); return DAY[ist.getUTCDay()]+", "+ist.getUTCDate()+" "+MON[ist.getUTCMonth()].slice(0,3)+(t?" · "+fmtTime(t):""); }
 
+async function load(){
+  const h=location.hash.match(/[#&]i=([^&]+)/);
+  if(h){ try{ return Object.assign({},DEMO,{st:[],tag:"",wa:"",ev:[]},await InviteCodec.decode(h[1])); }catch(e){ console.warn("bad invite link",e); } }
+  return DEMO;
+}
+
+function render(W){
+  document.title=W.n1+" & "+W.n2+" · Wedding Invitation";
+  mono.textContent=(W.n1||" ")[0].toUpperCase()+" "+(W.n2||" ")[0].toUpperCase();
+  n1.textContent=W.n1; n2.textContent=W.n2;
+  blessing.style.display=W.bl?"":"none";
+  inviteLine.textContent=(W.fam?W.fam:"Our families")+" request the pleasure of your company to celebrate our wedding";
+  const md=parseD(W.dt,W.tm);
+  if(md){ const ist=new Date(md.getTime()+5.5*36e5); dD.textContent=ist.getUTCDate(); dM.innerHTML=DAY[ist.getUTCDay()]+"<br>"+MON[ist.getUTCMonth()]+"<br>"+ist.getUTCFullYear(); }
+  fam.textContent=W.fam||(W.n1+" & "+W.n2);
+  hash.textContent=W.tag||"";
+  // events
+  const evs=(W.ev||[]).filter(e=>e&&(e.n||e.t));
+  eventsSec.style.display=evs.length?"":"none";
+  events.innerHTML=evs.map(e=>{const T=TYPES[e.t]||TYPES.other; return `
+    <div class="ev reveal" style="--c:${T.c}">
+      <div class="top"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${T.i}</svg></div>
+      <div><h3>${esc(e.n||e.t)}</h3><div class="when">${fmtEv(e.d,e.tm)}</div></div></div>
+      ${e.p?`<div class="where">${esc(e.p)}</div>`:""}
+      ${e.dc?`<div class="dress"><div><div class="lbl">Dress code</div><div class="val">${esc(e.dc)}</div></div><div class="sw">${T.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div></div>`:""}
+    </div>`;}).join("");
+  // story
+  const st=(W.st||[]).filter(s=>s&&(s.h||s.x));
+  storySec.style.display=st.length?"":"none";
+  rail.innerHTML=st.map((s,k)=>`<div class="card"><div class="art" style="background:${ART[k%ART.length][0]}">${s.y?`<span class="yr">${esc(s.y)}</span>`:""}<svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${ART[k%ART.length][1]}</svg></div><div class="txt"><b>${esc(s.h)}</b><p>${esc(s.x)}</p></div></div>`).join("");
+  dots.innerHTML=st.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("");
+  // venue
+  venueSec.style.display=(W.vn||W.va)?"":"none";
+  vn.textContent=W.vn||""; va.textContent=W.va||"";
+  const mapsUrl="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([W.vn,W.va].filter(Boolean).join(", "));
+  mapsBtn.href=mapsUrl; mapBox.href=mapsUrl;
+  // calendar
+  const title=W.n1+" & "+W.n2+" · Wedding";
+  const place=[W.vn,W.va].filter(Boolean).join(", ");
+  const f=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  saveDate.onclick=e=>{ e.preventDefault(); if(!md) return; shower(40);
+    const end=new Date(md.getTime()+5*36e5);
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
+      const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//invite//EN","BEGIN:VEVENT","UID:"+Date.now()+"@invite","DTSTAMP:"+f(new Date()),"DTSTART:"+f(md),"DTEND:"+f(end),"SUMMARY:"+title,"LOCATION:"+place,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));a.download="wedding.ics";a.click();
+    } else window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+f(md)+"/"+f(end)+"&location="+encodeURIComponent(place)+"&details="+encodeURIComponent("We can't wait to celebrate with you!"),"_blank");
+    toast("📅 Adding it to your calendar"); };
+  // wishes
+  const wa=String(W.wa||"").replace(/\D/g,"");
+  waBtn.onclick=e=>{ const msg=(wish.value.trim()||"Congratulations to you both! ❤️")+"\n\n· "+title;
+    e.currentTarget.href=(wa?"https://wa.me/"+wa:"https://wa.me/")+"?text="+encodeURIComponent(msg); };
+  // countdown
+  if(md){ const tick=()=>{ let d=Math.max(0,md.getTime()-Date.now()); const D=Math.floor(d/864e5); d-=D*864e5; const H=Math.floor(d/36e5); d-=H*36e5; const M=Math.floor(d/6e4); d-=M*6e4;
+    cdD.textContent=D; cdH.textContent=H; cdM.textContent=M; cdS.textContent=String(Math.floor(d/1e3)).padStart(2,"0"); }; tick(); setInterval(tick,1000); }
+}
+
+/* mandala petals */
+(function(){ let s=""; for(let k=0;k<12;k++) s+=`<path d="M100 20 C112 45 112 60 100 80 C88 60 88 45 100 20Z" transform="rotate(${k*30} 100 100)"/>`; document.getElementById("petalRing").innerHTML=s; })();
 /* garlands */
-function garland(svg){
-  const cols=["#f2a20c","#f7c021","#e8770c","#f2a20c","#fff1c4"];
-  let s="";
-  for(let k=0;k<4;k++){
-    const x0=k*120, sag=55+((k%2)*12);
-    for(let i=0;i<=16;i++){
-      const t=i/16, x=x0+t*120, y=8+Math.sin(Math.PI*t)*sag;
-      const c=cols[(i+k)%cols.length];
-      s+=`<circle cx="${x}" cy="${y}" r="${i%4==0?7:5.5}" fill="${c}" stroke="rgba(120,50,0,.25)" stroke-width="1"/>`;
-      if(i%4==2) s+=`<ellipse cx="${x}" cy="${y+9}" rx="3" ry="7" fill="#3f6b2a"/>`;
-    }
-  }
-  for(let k=0;k<=4;k++){ s+=`<line x1="${k*120}" y1="0" x2="${k*120}" y2="18" stroke="#3f6b2a" stroke-width="2"/><circle cx="${k*120}" cy="20" r="8" fill="#e8770c"/>`; }
-  svg.innerHTML=s;
-}
-garland(document.getElementById('garland'));
-garland(document.getElementById('garland2'));
-
+function garland(svg){ const cols=["#f2a20c","#f7c021","#e8770c","#f2a20c","#fff1c4"]; let s="";
+  for(let k=0;k<4;k++){ const x0=k*120, sag=55+((k%2)*12);
+    for(let i=0;i<=16;i++){ const t=i/16,x=x0+t*120,y=8+Math.sin(Math.PI*t)*sag; s+=`<circle cx="${x}" cy="${y}" r="${i%4==0?7:5.5}" fill="${cols[(i+k)%cols.length]}" stroke="rgba(120,50,0,.25)" stroke-width="1"/>`; if(i%4==2) s+=`<ellipse cx="${x}" cy="${y+9}" rx="3" ry="7" fill="#3f6b2a"/>`; } }
+  for(let k=0;k<=4;k++) s+=`<line x1="${k*120}" y1="0" x2="${k*120}" y2="18" stroke="#3f6b2a" stroke-width="2"/><circle cx="${k*120}" cy="20" r="8" fill="#e8770c"/>`;
+  svg.innerHTML=s; }
+garland(document.getElementById("garland")); garland(document.getElementById("garland2"));
 /* petals */
-const layer=document.getElementById('petals');
-const petalCols=["#e8264f","#f2a20c","#ff6f8a","#f7c021","#c2133a","#ffffff"];
-function petal(burst){
-  const p=document.createElement('div'); p.className='petal';
-  const size=10+Math.random()*12, dur=(burst?3.2:5)+Math.random()*3;
-  p.style.left=(Math.random()*100)+'vw';
-  p.style.setProperty('--dx',(Math.random()*160-80)+'px');
-  p.style.setProperty('--rot',(Math.random()*720-360)+'deg');
-  p.style.animation=`fall ${dur}s linear forwards`;
-  p.style.animationDelay=(burst?Math.random()*0.9:0)+'s';
-  const i=document.createElement('i');
-  i.style.width=size+'px'; i.style.height=(size*.8)+'px';
-  i.style.background=petalCols[Math.floor(Math.random()*petalCols.length)];
-  i.style.animation=`sway ${1+Math.random()*1.4}s ease-in-out infinite`;
-  i.style.opacity=.92;
-  p.appendChild(i); layer.appendChild(p);
-  setTimeout(()=>p.remove(),(dur+1.2)*1000);
-}
+const layer=document.getElementById("petals"), PC=["#e8264f","#f2a20c","#ff6f8a","#f7c021","#c2133a","#ffffff"];
+function petal(burst){ const p=document.createElement("div"); p.className="petal"; const size=10+Math.random()*12, dur=(burst?3.2:5)+Math.random()*3;
+  p.style.left=(Math.random()*100)+"vw"; p.style.setProperty("--dx",(Math.random()*160-80)+"px"); p.style.setProperty("--rot",(Math.random()*720-360)+"deg");
+  p.style.animation=`fall ${dur}s linear forwards`; p.style.animationDelay=(burst?Math.random()*.9:0)+"s";
+  const i=document.createElement("i"); i.style.width=size+"px"; i.style.height=(size*.8)+"px"; i.style.background=PC[Math.floor(Math.random()*PC.length)];
+  i.style.animation=`sway ${1+Math.random()*1.4}s ease-in-out infinite`; i.style.opacity=.92; p.appendChild(i); layer.appendChild(p); setTimeout(()=>p.remove(),(dur+1.2)*1000); }
 function shower(n){ for(let k=0;k<n;k++) petal(true); }
-let drizzle;
-
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2400); }
 /* open */
-const cover=document.getElementById('cover');
-cover.addEventListener('click',()=>{
-  if(cover.classList.contains('opened')) return;
-  cover.classList.add('opened');
-  shower(90);
-  setTimeout(()=>shower(60),700);
-  drizzle=setInterval(()=>petal(false),380);
-  setTimeout(()=>clearInterval(drizzle),14000);
-  setTimeout(()=>{cover.classList.add('gone');document.body.classList.remove('locked');},1500);
-  setTimeout(()=>cover.remove(),2600);
-});
+cover.addEventListener("click",()=>{ if(cover.classList.contains("opened")) return; cover.classList.add("opened"); shower(90); setTimeout(()=>shower(60),700);
+  const dz=setInterval(()=>petal(false),380); setTimeout(()=>clearInterval(dz),14000);
+  setTimeout(()=>{cover.classList.add("gone");document.body.classList.remove("locked");},1500); setTimeout(()=>cover.remove(),2600); });
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{wish.value=b.dataset.w;});
+rail.addEventListener("scroll",()=>{ const w=rail.firstElementChild?rail.firstElementChild.offsetWidth+16:1; const i=Math.round(rail.scrollLeft/w); [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i)); });
 
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* countdown */
-const target=new Date(WEDDING.start).getTime();
-function tick(){
-  let d=Math.max(0,target-Date.now());
-  const D=Math.floor(d/864e5); d-=D*864e5;
-  const H=Math.floor(d/36e5); d-=H*36e5;
-  const M=Math.floor(d/6e4); d-=M*6e4;
-  const S=Math.floor(d/1e3);
-  cdD.textContent=D; cdH.textContent=H; cdM.textContent=M; cdS.textContent=String(S).padStart(2,'0');
-}
-tick(); setInterval(tick,1000);
-
-/* toast */
-function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400);}
-
-/* save the date: Google Calendar on Android/desktop, .ics on iPhone */
-function gcal(){
-  const f=s=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(WEDDING.title)+
-    '&dates='+f(WEDDING.start)+'/'+f(WEDDING.end)+'&location='+encodeURIComponent(WEDDING.place)+
-    '&details='+encodeURIComponent('Aap zaroor aaiyega!');
-}
-function ics(){
-  const f=s=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//invite//EN','BEGIN:VEVENT','UID:'+Date.now()+'@invite',
-    'DTSTAMP:'+f(new Date().toISOString()),'DTSTART:'+f(WEDDING.start),'DTEND:'+f(WEDDING.end),
-    'SUMMARY:'+WEDDING.title,'LOCATION:'+WEDDING.place,'END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='shaadi.ics';a.click();
-}
-document.getElementById('saveDate').addEventListener('click',e=>{
-  e.preventDefault(); shower(40);
-  const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
-  if(iOS) ics(); else window.open(gcal(),'_blank');
-  toast('📅 Date calendar mein save ho rahi hai');
-});
-
-/* maps */
-const mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(WEDDING.mapsQuery);
-mapsBtn.href=mapsUrl; mapBox.href=mapsUrl; mapBox.target='_blank';
-
-/* wishes */
-const wish=document.getElementById('wish');
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{wish.value=b.dataset.w;});
-document.getElementById('waBtn').addEventListener('click',e=>{
-  const msg=(wish.value.trim()||'Dher saari badhaiyan! ❤️')+'\n\n— '+WEDDING.title;
-  e.currentTarget.href=(WEDDING.whatsapp?'https://wa.me/'+WEDDING.whatsapp:'https://wa.me/')+'?text='+encodeURIComponent(msg);
-});
-
-/* story dots */
-const rail=document.getElementById('rail'), dots=[...document.querySelectorAll('#dots i')];
-rail.addEventListener('scroll',()=>{
-  const i=Math.round(rail.scrollLeft/(rail.firstElementChild.offsetWidth+16));
-  dots.forEach((d,k)=>d.classList.toggle('on',k===i));
-});
+load().then(W=>{ render(W); if(new URLSearchParams(location.search).has("og")) mono.textContent="❦";
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.18});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el)); });
 </script>
 </body>
 </html>
